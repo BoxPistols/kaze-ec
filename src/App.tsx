@@ -4,7 +4,7 @@ import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined'
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined'
 import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined'
 import WidgetsOutlinedIcon from '@mui/icons-material/WidgetsOutlined'
-import { Link, Route, Routes } from 'react-router-dom'
+import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import AppBar from '@mui/material/AppBar'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
@@ -16,6 +16,7 @@ import Typography from '@mui/material/Typography'
 
 import { AppIconButton } from '@/components/AppIconButton'
 import { NotFoundState } from '@/components/NotFoundState'
+import { RouteErrorBoundary } from '@/components/RouteErrorBoundary'
 import { ItemListPage } from '@/pages/ItemListPage'
 import { useColorMode } from '@/theme/ColorModeContext'
 
@@ -164,21 +165,28 @@ const Header = () => {
   )
 }
 
-export const App = () => (
-  <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-    <Header />
-    <Suspense fallback={<RouteFallback />}>
-    <Routes>
-      <Route path="/" element={<ItemListPage />} />
-      <Route path="/items/:id" element={<ItemDetailPage />} />
-      <Route path="/checkout/:id" element={<CheckoutWalletPage />} />
-      <Route path="/mypage" element={<MyPage />} />
-      <Route path="/sell" element={<SellPage />} />
-      <Route path="/components" element={<ComponentCatalogPage />} />
-      <Route path="/effect-lab" element={<EffectLabPage />} />
-      {/* どの経路にも当たらないとき、ヘッダーだけの白い画面にしない */}
-      <Route path="*" element={<NotFoundState />} />
-    </Routes>
-    </Suspense>
-  </Box>
-)
+export const App = () => {
+  const { pathname } = useLocation()
+
+  return (
+    <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
+      <Header />
+      {/* 画面コードの取得に失敗しても、ヘッダーは残して再試行できるようにする */}
+      <RouteErrorBoundary resetKey={pathname}>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<ItemListPage />} />
+            <Route path="/items/:id" element={<ItemDetailPage />} />
+            <Route path="/checkout/:id" element={<CheckoutWalletPage />} />
+            <Route path="/mypage" element={<MyPage />} />
+            <Route path="/sell" element={<SellPage />} />
+            <Route path="/components" element={<ComponentCatalogPage />} />
+            <Route path="/effect-lab" element={<EffectLabPage />} />
+            {/* どの経路にも当たらないとき、ヘッダーだけの白い画面にしない */}
+            <Route path="*" element={<NotFoundState />} />
+          </Routes>
+        </Suspense>
+      </RouteErrorBoundary>
+    </Box>
+  )
+}
