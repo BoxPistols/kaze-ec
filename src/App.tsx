@@ -13,6 +13,7 @@ import Toolbar from '@mui/material/Toolbar'
 import Typography from '@mui/material/Typography'
 
 import { AppIconButton } from '@/components/AppIconButton'
+import { NotFoundState } from '@/components/NotFoundState'
 import { CheckoutWalletPage } from '@/pages/CheckoutWalletPage'
 import { ComponentCatalogPage } from '@/pages/ComponentCatalogPage'
 import { EffectLabPage } from '@/pages/EffectLabPage'
@@ -52,6 +53,9 @@ const Header = () => {
               textDecoration: 'none',
               fontWeight: 800,
               letterSpacing: '-0.02em',
+              // 狭い幅でハイフンの位置で 2 行に割れるのを防ぐ
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
             }}
           >
             kaze-ec
@@ -139,6 +143,8 @@ export const App = () => (
       <Route path="/sell" element={<SellPage />} />
       <Route path="/components" element={<ComponentCatalogPage />} />
       <Route path="/effect-lab" element={<EffectLabPage />} />
+      {/* どの経路にも当たらないとき、ヘッダーだけの白い画面にしない */}
+      <Route path="*" element={<NotFoundState />} />
     </Routes>
   </Box>
 )

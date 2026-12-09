@@ -10,6 +10,7 @@ import Typography from '@mui/material/Typography'
 import { alpha, useTheme } from '@mui/material/styles'
 
 import { AppIconButton } from '@/components/AppIconButton'
+import { NotFoundState } from '@/components/NotFoundState'
 import { ImageGallery } from '@/components/ImageGallery'
 import { TagChip } from '@/components/tw/TagChip'
 import { UserAvatar } from '@/components/UserAvatar'
@@ -30,12 +31,10 @@ export const ItemDetailPage = () => {
 
   if (!listing) {
     return (
-      <Container sx={CONTAINER_SX}>
-        <Typography>商品が見つかりませんでした。</Typography>
-        <Button component={Link} to="/" sx={{ mt: 2 }}>
-          一覧に戻る
-        </Button>
-      </Container>
+      <NotFoundState
+        title="商品が見つかりません"
+        description="この商品は削除されたか、URL が誤っている可能性があります。"
+      />
     )
   }
 

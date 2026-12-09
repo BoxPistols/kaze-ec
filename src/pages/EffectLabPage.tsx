@@ -332,7 +332,7 @@ export const EffectLabPage = () => {
 
   return (
     <Container sx={CONTAINER_SX}>
-      <Typography variant="h5" sx={{ fontWeight: 700, mb: 0.5 }}>
+      <Typography variant="h5" component="h1" sx={{ fontWeight: 700, mb: 0.5 }}>
         値下げは成約につながるか
       </Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5 }}>
