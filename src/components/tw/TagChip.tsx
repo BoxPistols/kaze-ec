@@ -34,7 +34,8 @@ const tagChipVariants = cva(
         medium: 'text-sm px-3 py-1',
       },
       clickable: {
-        true: 'cursor-pointer',
+        // 押せるチップは高さ 24px を下回らせない（操作対象の最小寸法）
+        true: 'cursor-pointer min-h-6',
         false: '',
       },
     },

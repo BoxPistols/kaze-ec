@@ -77,8 +77,18 @@ const ListingCard = ({
             label="売り切れ"
             size="small"
             color="default"
-            // 右上はお気に入りボタンが占めているので左上に置く
-            sx={{ position: 'absolute', left: 10, top: 10, fontWeight: 700 }}
+            // 右上はお気に入りボタンが占めているので左上に置く。
+            // 既定の Chip は半透明の面で、下の画像の色次第で文字が
+            // 読めなくなる。価格バッジと同じ不透明度の面に乗せる
+            sx={{
+              position: 'absolute',
+              left: 10,
+              top: 10,
+              fontWeight: 700,
+              bgcolor: alpha(theme.palette.common.black, 0.6),
+              color: theme.palette.common.white,
+              pointerEvents: 'none',
+            }}
           />
         )}
         <Chip

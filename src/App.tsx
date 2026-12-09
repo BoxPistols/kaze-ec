@@ -1,26 +1,60 @@
+import { lazy, Suspense } from 'react'
 import AddCircleOutlineOutlinedIcon from '@mui/icons-material/AddCircleOutlineOutlined'
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined'
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined'
 import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined'
 import WidgetsOutlinedIcon from '@mui/icons-material/WidgetsOutlined'
-import { Link, Route, Routes } from 'react-router-dom'
+import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import AppBar from '@mui/material/AppBar'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Chip from '@mui/material/Chip'
 import Container from '@mui/material/Container'
+import Skeleton from '@mui/material/Skeleton'
 import Toolbar from '@mui/material/Toolbar'
 import Typography from '@mui/material/Typography'
 
 import { AppIconButton } from '@/components/AppIconButton'
-import { CheckoutWalletPage } from '@/pages/CheckoutWalletPage'
-import { ComponentCatalogPage } from '@/pages/ComponentCatalogPage'
-import { EffectLabPage } from '@/pages/EffectLabPage'
-import { ItemDetailPage } from '@/pages/ItemDetailPage'
+import { NotFoundState } from '@/components/NotFoundState'
+import { RouteErrorBoundary } from '@/components/RouteErrorBoundary'
 import { ItemListPage } from '@/pages/ItemListPage'
-import { MyPage } from '@/pages/MyPage'
-import { SellPage } from '@/pages/SellPage'
 import { useColorMode } from '@/theme/ColorModeContext'
+
+// 最初に開く出品一覧だけを先に読み、残りは開いたときに取得する。
+// 1 本にまとめると、効果検証の統計処理まで一覧の表示前に読むことになる
+const CheckoutWalletPage = lazy(() =>
+  import('@/pages/CheckoutWalletPage').then((m) => ({ default: m.CheckoutWalletPage }))
+)
+const ComponentCatalogPage = lazy(() =>
+  import('@/pages/ComponentCatalogPage').then((m) => ({ default: m.ComponentCatalogPage }))
+)
+const EffectLabPage = lazy(() =>
+  import('@/pages/EffectLabPage').then((m) => ({ default: m.EffectLabPage }))
+)
+const ItemDetailPage = lazy(() =>
+  import('@/pages/ItemDetailPage').then((m) => ({ default: m.ItemDetailPage }))
+)
+const MyPage = lazy(() =>
+  import('@/pages/MyPage').then((m) => ({ default: m.MyPage }))
+)
+const SellPage = lazy(() =>
+  import('@/pages/SellPage').then((m) => ({ default: m.SellPage }))
+)
+
+/** 画面のコードを取得している間の骨組み。白紙にしない */
+const RouteFallback = () => (
+  <Container
+    maxWidth="lg"
+    role="status"
+    aria-label="読み込み中"
+    aria-busy="true"
+    sx={{ py: { xs: 3, sm: 5 } }}
+  >
+    <Skeleton variant="text" width="30%" sx={{ fontSize: '2rem' }} />
+    <Skeleton variant="rounded" height={160} sx={{ mt: 2 }} />
+    <Skeleton variant="rounded" height={120} sx={{ mt: 2 }} />
+  </Container>
+)
 
 const Header = () => {
   const { mode, toggle } = useColorMode()
@@ -52,6 +86,9 @@ const Header = () => {
               textDecoration: 'none',
               fontWeight: 800,
               letterSpacing: '-0.02em',
+              // 狭い幅でハイフンの位置で 2 行に割れるのを防ぐ
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
             }}
           >
             kaze-ec
@@ -128,17 +165,28 @@ const Header = () => {
   )
 }
 
-export const App = () => (
-  <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-    <Header />
-    <Routes>
-      <Route path="/" element={<ItemListPage />} />
-      <Route path="/items/:id" element={<ItemDetailPage />} />
-      <Route path="/checkout/:id" element={<CheckoutWalletPage />} />
-      <Route path="/mypage" element={<MyPage />} />
-      <Route path="/sell" element={<SellPage />} />
-      <Route path="/components" element={<ComponentCatalogPage />} />
-      <Route path="/effect-lab" element={<EffectLabPage />} />
-    </Routes>
-  </Box>
-)
+export const App = () => {
+  const { pathname } = useLocation()
+
+  return (
+    <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
+      <Header />
+      {/* 画面コードの取得に失敗しても、ヘッダーは残して再試行できるようにする */}
+      <RouteErrorBoundary resetKey={pathname}>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<ItemListPage />} />
+            <Route path="/items/:id" element={<ItemDetailPage />} />
+            <Route path="/checkout/:id" element={<CheckoutWalletPage />} />
+            <Route path="/mypage" element={<MyPage />} />
+            <Route path="/sell" element={<SellPage />} />
+            <Route path="/components" element={<ComponentCatalogPage />} />
+            <Route path="/effect-lab" element={<EffectLabPage />} />
+            {/* どの経路にも当たらないとき、ヘッダーだけの白い画面にしない */}
+            <Route path="*" element={<NotFoundState />} />
+          </Routes>
+        </Suspense>
+      </RouteErrorBoundary>
+    </Box>
+  )
+}

@@ -15,6 +15,7 @@ import {
   SettlementToggle,
   type SettlementCurrency,
 } from '@/components/SettlementToggle'
+import { NotFoundState } from '@/components/NotFoundState'
 import { findListing } from '@/data/listings'
 
 // デモ用の残高。実チャージ・実オンチェーン処理は行わない（design/decisions/0001 参照）
@@ -56,12 +57,10 @@ export const CheckoutWalletPage = () => {
 
   if (!listing || !breakdown) {
     return (
-      <Container sx={CONTAINER_SX}>
-        <Typography>商品が見つかりませんでした。</Typography>
-        <Button component={Link} to="/" sx={{ mt: 2 }}>
-          一覧に戻る
-        </Button>
-      </Container>
+      <NotFoundState
+        title="商品が見つかりません"
+        description="この商品は削除されたか、URL が誤っている可能性があります。"
+      />
     )
   }
 

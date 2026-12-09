@@ -126,6 +126,12 @@
           "as": "TagChip",
           "source": "regenerated-tailwind",
           "localPath": "src/components/tw/TagChip.tsx"
+        },
+        {
+          "kaze": "NotFoundView",
+          "as": "NotFoundState",
+          "source": "regenerated",
+          "localPath": "src/components/NotFoundState.tsx"
         }
       ],
       "tokens": [
@@ -158,6 +164,12 @@
           "as": "SettlementToggle",
           "source": "regenerated",
           "localPath": "src/components/SettlementToggle.tsx"
+        },
+        {
+          "kaze": "NotFoundView",
+          "as": "NotFoundState",
+          "source": "regenerated",
+          "localPath": "src/components/NotFoundState.tsx"
         }
       ],
       "tokens": [
