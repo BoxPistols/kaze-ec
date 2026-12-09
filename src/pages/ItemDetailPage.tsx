@@ -1,4 +1,8 @@
 import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutlined'
+import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined'
+import ShieldOutlinedIcon from '@mui/icons-material/ShieldOutlined'
+import StarRoundedIcon from '@mui/icons-material/StarRounded'
+import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined'
 import { Link, useParams } from 'react-router-dom'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
@@ -16,6 +20,7 @@ import { TagChip } from '@/components/tw/TagChip'
 import { UserAvatar } from '@/components/UserAvatar'
 import { SALES, soldListingIds } from '@/data/account'
 import { findListing, LISTINGS } from '@/data/listings'
+import { findSeller, formatShippingLeadTime } from '@/data/sellers'
 
 const CONTAINER_SX = {
   maxWidth: 'md' as const,
@@ -28,6 +33,7 @@ export const ItemDetailPage = () => {
   const listing = id ? findListing(id) : undefined
   const isSold = id ? soldListingIds(SALES).has(id) : false
   const theme = useTheme()
+  const seller = listing ? findSeller(listing.sellerName) : undefined
 
   if (!listing) {
     return (
@@ -76,6 +82,68 @@ export const ItemDetailPage = () => {
               （税込）送料込み
             </Typography>
           </Box>
+          {/* 誰から・いつ届くか・支払いは守られるか。C2C の購入判断はここで決まるので、
+              説明文より上（価格の直下）に置く */}
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1.5,
+              p: 1.5,
+              mb: 1.5,
+              border: `1px solid ${theme.palette.divider}`,
+              borderRadius: 2,
+            }}
+          >
+            <UserAvatar name={listing.sellerName} size="medium" />
+            <Box sx={{ minWidth: 0 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                <Typography variant="body2" noWrap sx={{ fontWeight: 600 }}>
+                  {listing.sellerName}
+                </Typography>
+                {seller?.isVerified && (
+                  <VerifiedOutlinedIcon
+                    titleAccess="本人確認済み"
+                    color="primary"
+                    sx={{ fontSize: 16 }}
+                  />
+                )}
+              </Box>
+              {seller ? (
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.25, flexWrap: 'wrap' }}>
+                  <StarRoundedIcon color="warning" sx={{ fontSize: 16 }} aria-hidden />
+                  <Typography variant="caption" sx={{ fontWeight: 700 }}>
+                    {seller.rating.toFixed(1)}
+                  </Typography>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                    （評価 {seller.reviewCount}件）・取引 {seller.completedSales}件
+                  </Typography>
+                </Box>
+              ) : (
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                  出品者
+                </Typography>
+              )}
+            </Box>
+          </Box>
+
+          <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, mb: 2.5, display: 'grid', gap: 0.75 }}>
+            {seller && (
+              <Box component="li" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <LocalShippingOutlinedIcon sx={{ fontSize: 18, color: 'text.secondary' }} aria-hidden />
+                <Typography variant="body2">
+                  {formatShippingLeadTime(seller.shipsWithinDays)}・{seller.shipsFrom}から
+                </Typography>
+              </Box>
+            )}
+            <Box component="li" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <ShieldOutlinedIcon sx={{ fontSize: 18, color: 'text.secondary' }} aria-hidden />
+              <Typography variant="body2">
+                代金は出品者の発送確認までお預かりします
+              </Typography>
+            </Box>
+          </Box>
+
           <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2, lineHeight: 1.8 }}>
             {listing.description}
           </Typography>
@@ -89,20 +157,6 @@ export const ItemDetailPage = () => {
           <Typography variant="caption" sx={{ display: 'block', color: 'text.secondary', mb: 2 }}>
             ♡ {listing.likeCount} ・ 出品日 {listing.listedAt}
           </Typography>
-
-          <Divider sx={{ mb: 2 }} />
-
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 3 }}>
-            <UserAvatar name={listing.sellerName} size="medium" />
-            <Box>
-              <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                {listing.sellerName}
-              </Typography>
-              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                出品者
-              </Typography>
-            </Box>
-          </Box>
 
           <Box
             sx={{
