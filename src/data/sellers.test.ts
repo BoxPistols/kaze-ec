@@ -24,6 +24,7 @@ describe('sellers', () => {
 
   it('発送までの日数を表記にする', () => {
     expect(formatShippingLeadTime(1)).toBe('1日以内に発送')
+    expect(formatShippingLeadTime(2)).toBe('1〜2日で発送')
     expect(formatShippingLeadTime(3)).toBe('1〜3日で発送')
   })
 })

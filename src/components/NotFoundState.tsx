@@ -13,6 +13,7 @@ const HOME_LABEL = '出品一覧へ'
 
 /**
  * kaze の NotFoundView 仕様（get_component('notFoundView')）から再生成。
+ * Link / useNavigate を使うため、Router の内側で描画すること。
  * kaze-ux 側の実装は import せず、契約（「前のページに戻る」と
  * 「ホームに戻る」の 2 つの出口を必ず出す）だけを見て書き直している。
  *
