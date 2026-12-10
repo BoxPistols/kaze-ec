@@ -20,6 +20,13 @@ const SIZE_PX: Record<NonNullable<UserAvatarProps['size']>, number> = {
   large: 56,
 }
 
+/** kaze の仕様どおり。寸法からの比例計算にすると small が 12px を下回る */
+const FONT_SIZE_PX: Record<NonNullable<UserAvatarProps['size']>, number> = {
+  small: 12,
+  medium: 16,
+  large: 22,
+}
+
 const initialsOf = (name: string): string =>
   name.trim().slice(0, 2).toUpperCase()
 
@@ -42,7 +49,7 @@ export const UserAvatar = ({
       sx={{
         width: dimension,
         height: dimension,
-        fontSize: dimension * 0.4,
+        fontSize: FONT_SIZE_PX[size],
         bgcolor: theme.palette[color].main,
       }}
     >
