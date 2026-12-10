@@ -81,6 +81,8 @@ export const TagChip = ({
 }: TagChipProps) => {
   const classes = cn(
     tagChipVariants({ color, variant, size, clickable: clickable ?? Boolean(onClick) }),
+    // button として描くなら、clickable={false} を渡されても最小の高さは守る
+    onClick && 'min-h-6',
     selected && 'ring-2 ring-primary ring-offset-1 ring-offset-surface',
     className
   )
