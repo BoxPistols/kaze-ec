@@ -77,6 +77,10 @@
           "elevation",
           "outlined"
         ],
+        "sample": "<Card variant='outlined'>内容</Card>",
+        "prohibited": [
+          "アプリ（apps/* と src/pages）から直接 import しない。DS の Card / CardContent / CardHeader / CardTitle / CardDescription / CardFooter / ServiceCard を使う"
+        ],
         "props": {
           "variant": {
             "control": "select",
@@ -111,6 +115,10 @@
         "sizes": [
           "small",
           "medium"
+        ],
+        "sample": "<Chip label='下書き' size='small' variant='outlined' />",
+        "prohibited": [
+          "アプリ（apps/* と src/pages）から直接 import しない。DS の CustomChip / ConnectionStatusChip を使う"
         ],
         "props": {
           "label": {
@@ -172,6 +180,10 @@
           "small",
           "medium",
           "large"
+        ],
+        "sample": "<Button variant='contained' size='medium'>保存</Button>",
+        "prohibited": [
+          "アプリ（apps/* と src/pages）から直接 import しない。DS の Button / LoadingButton / SaveButton を使う"
         ],
         "props": {
           "variant": {
@@ -304,6 +316,10 @@
           "small",
           "medium"
         ],
+        "sample": "<Chip label='下書き' size='small' variant='outlined' />",
+        "prohibited": [
+          "アプリ（apps/* と src/pages）から直接 import しない。DS の CustomChip / ConnectionStatusChip を使う"
+        ],
         "props": {
           "label": {
             "control": "text"
@@ -408,12 +424,14 @@
         "category": "Form",
         "story": "Components/Form/Select",
         "storyFile": "src/stories/04-Components/Form/Select.stories.tsx",
+        "exportName": "CustomSelect",
         "accessibility": [
           "aria-label",
           "aria-required",
           "aria-invalid"
         ],
         "sample": "<CustomSelect label='都道府県' options={[{value:'tokyo',label:'東京'}]} />",
+        "import": "@/components/Form/CustomSelect",
         "props": {}
       }
     },
@@ -442,6 +460,7 @@
           "alt text",
           "aria-label"
         ],
+        "sample": "<UserAvatar name='山田 太郎' size='medium' />",
         "props": {
           "name": {
             "control": "text"
@@ -480,12 +499,32 @@
       }
     },
     {
+      "kaze": "NotFoundView",
+      "as": "NotFoundState",
+      "source": "regenerated",
+      "localPath": "src/components/NotFoundState.tsx",
+      "spec": {
+        "name": "NotFoundView",
+        "category": "UI/Feedback",
+        "story": "Components/UI/Feedback/NotFoundView",
+        "storyFile": "src/stories/04-Components/UI/Feedback/NotFoundView.stories.tsx",
+        "import": "@/components/ui/feedback/notFoundView",
+        "description": "404ページ用のビューコンポーネント。「ホームに戻る」「前のページに戻る」ボタンを提供する。",
+        "props": {
+          "homePath": {
+            "control": "text"
+          }
+        }
+      }
+    },
+    {
       "kaze": "ToggleButton",
       "as": "SettlementToggle",
       "source": "regenerated",
       "localPath": "src/components/SettlementToggle.tsx",
       "spec": {
         "name": "ToggleButton",
+        "exportName": "ToggleButtonGroup",
         "category": "UI/Button",
         "story": "Components/UI/Button/ToggleButton",
         "storyFile": "src/stories/04-Components/UI/Button/ToggleButton.stories.tsx",
@@ -496,6 +535,7 @@
           "medium",
           "large"
         ],
+        "sample": "<ToggleButtonGroup options={[{ value: 'list', label: '一覧' }]} value='list' onChange={() => {}} />",
         "props": {
           "color": {
             "control": "select",
@@ -531,6 +571,213 @@
             "options": [
               "horizontal",
               "vertical"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "kaze": "Table",
+      "as": "Table",
+      "source": "mui",
+      "localPath": null,
+      "spec": {
+        "name": "Table",
+        "category": "UI/Table",
+        "story": "Components/UI/Table/Table",
+        "storyFile": "src/stories/04-Components/UI/Table/Table.stories.tsx",
+        "import": "@mui/material",
+        "description": "MUI Tableコンポーネント。カスタムTableContainer、TableHead、TableBody、TableCellのスタイリングがテーマで適用されている。",
+        "sizes": [
+          "medium",
+          "small"
+        ],
+        "sample": "<Table size='small' stickyHeader><TableBody><TableRow><TableCell>値</TableCell></TableRow></TableBody></Table>",
+        "prohibited": [
+          "アプリ（apps/* と src/pages）から直接 import しない。DS の CustomTable / ResourceTable / TableToolbar を使う"
+        ],
+        "props": {
+          "size": {
+            "control": "select",
+            "options": [
+              "medium",
+              "small"
+            ],
+            "description": "テーブルの密度"
+          },
+          "stickyHeader": {
+            "control": "boolean",
+            "description": "固定ヘッダー"
+          }
+        }
+      }
+    },
+    {
+      "kaze": "Tabs",
+      "as": "Tabs",
+      "source": "mui",
+      "localPath": null,
+      "spec": {
+        "name": "Tabs",
+        "category": "UI",
+        "story": "Components/UI/Tabs",
+        "storyFile": "src/stories/04-Components/UI/Tabs/Tabs.stories.tsx",
+        "import": "@mui/material",
+        "variants": [
+          "standard",
+          "scrollable",
+          "fullWidth"
+        ],
+        "props": {
+          "variant": {
+            "control": "select",
+            "options": [
+              "standard",
+              "scrollable",
+              "fullWidth"
+            ]
+          },
+          "orientation": {
+            "control": "select",
+            "options": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "textColor": {
+            "control": "select",
+            "options": [
+              "primary",
+              "secondary",
+              "inherit"
+            ]
+          },
+          "indicatorColor": {
+            "control": "select",
+            "options": [
+              "primary",
+              "secondary"
+            ]
+          },
+          "centered": {
+            "control": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "kaze": "CustomTextField",
+      "as": "FormField",
+      "source": "regenerated-tailwind",
+      "localPath": "src/components/tw/FormField.tsx",
+      "spec": {
+        "name": "CustomTextField",
+        "category": "Form",
+        "story": "Components/Form/CustomTextField",
+        "storyFile": "src/stories/04-Components/Form/CustomTextField.stories.tsx",
+        "import": "@/components/Form/CustomTextField",
+        "description": "ツールチップ付きカスタムTextField。ラベル横に情報アイコンを表示し、ホバーで補足説明を提示する。",
+        "sizes": [
+          "small",
+          "medium"
+        ],
+        "accessibility": [
+          "aria-label",
+          "aria-required",
+          "aria-invalid",
+          "aria-describedby"
+        ],
+        "sample": "<CustomTextField label='名前' required placeholder='入力してください' />",
+        "props": {
+          "label": {
+            "control": "text"
+          },
+          "placeholder": {
+            "control": "text"
+          },
+          "required": {
+            "control": "boolean"
+          },
+          "error": {
+            "control": "boolean"
+          },
+          "tooltip": {
+            "control": "text"
+          },
+          "disabled": {
+            "control": "boolean"
+          },
+          "helperText": {
+            "control": "text"
+          },
+          "size": {
+            "control": "radio",
+            "options": [
+              "small",
+              "medium"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "kaze": "Select",
+      "as": "FormSelect",
+      "source": "regenerated-tailwind",
+      "localPath": "src/components/tw/FormSelect.tsx",
+      "spec": {
+        "name": "Select",
+        "category": "Form",
+        "story": "Components/Form/Select",
+        "storyFile": "src/stories/04-Components/Form/Select.stories.tsx",
+        "exportName": "CustomSelect",
+        "accessibility": [
+          "aria-label",
+          "aria-required",
+          "aria-invalid"
+        ],
+        "sample": "<CustomSelect label='都道府県' options={[{value:'tokyo',label:'東京'}]} />",
+        "import": "@/components/Form/CustomSelect",
+        "props": {}
+      }
+    },
+    {
+      "kaze": "Alert",
+      "as": "Alert",
+      "source": "mui",
+      "localPath": null,
+      "spec": {
+        "name": "Alert",
+        "category": "UI",
+        "story": "Components/UI/Alert",
+        "storyFile": "src/stories/04-Components/UI/Alert/Alert.stories.tsx",
+        "import": "@mui/material",
+        "description": "MUI Alertコンポーネント。standard/outlined/filledバリアント、4段階の重要度、カスタムborderRadiusとカラーテーマが適用されている。",
+        "variants": [
+          "standard",
+          "outlined",
+          "filled"
+        ],
+        "sample": "<Alert severity='warning' variant='outlined'>保存されていません</Alert>",
+        "prohibited": [
+          "アプリ（apps/* と src/pages）から直接 import しない。DS の CustomToaster を使う"
+        ],
+        "props": {
+          "severity": {
+            "control": "select",
+            "options": [
+              "success",
+              "error",
+              "warning",
+              "info"
+            ]
+          },
+          "variant": {
+            "control": "select",
+            "options": [
+              "standard",
+              "outlined",
+              "filled"
             ]
           }
         }
