@@ -76,7 +76,7 @@ const PurchaseRow = ({ record }: { record: PurchaseRecord }) => (
           component={Link}
           to={`/items/${record.listing.id}`}
           variant="subtitle2"
-          sx={{ fontWeight: 600, color: 'inherit', textDecoration: 'none' }}
+          sx={{ fontWeight: 700, color: 'inherit', textDecoration: 'none' }}
         >
           {record.listing.title}
         </Typography>
@@ -109,7 +109,7 @@ const ListingRow = ({ item }: { item: MyListing }) => (
           component={Link}
           to={`/items/${item.listing.id}`}
           variant="subtitle2"
-          sx={{ fontWeight: 600, color: 'inherit', textDecoration: 'none' }}
+          sx={{ fontWeight: 700, color: 'inherit', textDecoration: 'none' }}
         >
           {item.listing.title}
         </Typography>
@@ -153,7 +153,7 @@ const Amount = ({
     </Typography>
     <Typography
       variant={strong ? 'h5' : 'h6'}
-      sx={{ fontWeight: 800, color: strong ? 'text.primary' : 'text.secondary' }}
+      sx={{ fontWeight: 700, color: strong ? 'text.primary' : 'text.secondary' }}
     >
       ¥{amount.toLocaleString()}
       <Typography component="span" variant="body2" sx={{ ml: 1, fontWeight: 400 }}>
@@ -242,7 +242,7 @@ export const MyPage = () => {
       <Typography
         variant="h5"
         component="h1"
-        sx={{ fontWeight: 800, letterSpacing: '-0.01em' }}
+        sx={{ fontWeight: 700, letterSpacing: '-0.01em' }}
       >
         マイページ
       </Typography>

@@ -34,7 +34,7 @@ export const SearchField = ({
 
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <label htmlFor={inputId} className="text-xs font-semibold text-content-muted">
+      <label htmlFor={inputId} className="text-xs font-bold text-content-muted">
         {label}
       </label>
       <div

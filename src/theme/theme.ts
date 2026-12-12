@@ -42,7 +42,7 @@ export const createAppTheme = (mode: ColorMode): Theme =>
       h4: { fontWeight: 700, letterSpacing: '-0.01em' },
       h5: { fontWeight: 700, letterSpacing: '-0.01em' },
       h6: { fontWeight: 700 },
-      subtitle1: { fontWeight: 600 },
+      subtitle1: { fontWeight: 700 },
     },
     shape: {
       borderRadius: 8,
@@ -59,14 +59,30 @@ export const createAppTheme = (mode: ColorMode): Theme =>
         styleOverrides: {
           root: {
             textTransform: 'none',
-            fontWeight: 600,
+            fontWeight: 700,
           },
+        },
+      },
+      // T02: 文字の太さは 400 と 700 だけ（kaze MCP の check_rule）。MUI の Tab は
+      // 既定で 500。kaze-ux のテーマと同じく、未選択は 400・選択中は 700
+      MuiTab: {
+        styleOverrides: {
+          root: {
+            fontWeight: 400,
+            '&.Mui-selected': { fontWeight: 700 },
+          },
+        },
+      },
+      // 表の見出しも MUI 既定は 500
+      MuiTableCell: {
+        styleOverrides: {
+          head: { fontWeight: 700 },
         },
       },
       MuiChip: {
         styleOverrides: {
           root: {
-            fontWeight: 600,
+            fontWeight: 700,
           },
         },
       },

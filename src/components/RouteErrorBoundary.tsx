@@ -52,7 +52,7 @@ export class RouteErrorBoundary extends Component<
         role="alert"
         sx={{ py: { xs: 6, sm: 10 }, textAlign: 'center' }}
       >
-        <Typography variant="h5" component="h1" sx={{ fontWeight: 800, mb: 1 }}>
+        <Typography variant="h5" component="h1" sx={{ fontWeight: 700, mb: 1 }}>
           {TITLE}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>

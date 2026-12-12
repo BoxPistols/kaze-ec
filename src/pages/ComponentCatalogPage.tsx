@@ -230,7 +230,7 @@ const ComponentCard = ({ entry }: { entry: CatalogComponent }) => (
 
 export const ComponentCatalogPage = () => (
   <Container sx={CONTAINER_SX}>
-    <Typography variant="h5" component="h1" sx={{ fontWeight: 800, letterSpacing: '-0.01em' }}>
+    <Typography variant="h5" component="h1" sx={{ fontWeight: 700, letterSpacing: '-0.01em' }}>
       コンポーネントカタログ
     </Typography>
     <Typography variant="body2" sx={{ color: 'text.secondary', mt: 1, mb: 4, lineHeight: 1.8 }}>

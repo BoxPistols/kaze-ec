@@ -72,7 +72,7 @@ export const CheckoutWalletPage = () => {
       <Typography
         variant="h5"
         component="h1"
-        sx={{ mb: 3, fontWeight: 800, letterSpacing: '-0.01em' }}
+        sx={{ mb: 3, fontWeight: 700, letterSpacing: '-0.01em' }}
       >
         お支払い
       </Typography>
@@ -82,7 +82,7 @@ export const CheckoutWalletPage = () => {
           <Typography variant="subtitle2" sx={{ color: 'text.secondary' }}>
             購入する商品
           </Typography>
-          <Typography variant="subtitle1" sx={{ fontWeight: 600, mt: 0.5 }}>
+          <Typography variant="subtitle1" sx={{ fontWeight: 700, mt: 0.5 }}>
             {listing.title}
           </Typography>
         </CardContent>
@@ -119,7 +119,7 @@ export const CheckoutWalletPage = () => {
             <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               合計
             </Typography>
-            <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               ¥{breakdown.total.toLocaleString()}
             </Typography>
           </Box>

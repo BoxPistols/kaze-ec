@@ -32,7 +32,7 @@ export const SortSelect = <T extends string>({
 
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <label htmlFor={selectId} className="text-xs font-semibold text-content-muted">
+      <label htmlFor={selectId} className="text-xs font-bold text-content-muted">
         {label}
       </label>
       <select

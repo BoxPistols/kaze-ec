@@ -15,7 +15,7 @@ import { cn } from '@/lib/cn'
  * トークンの単一ソースは MUI 側と共通のまま
  */
 const tagChipVariants = cva(
-  'inline-flex items-center gap-1 rounded-full font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
+  'inline-flex items-center gap-1 rounded-full font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
   {
     variants: {
       color: {

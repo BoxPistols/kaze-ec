@@ -373,7 +373,7 @@ export const EffectLabPage = () => {
                 <Typography variant="caption" color="text.secondary">
                   {k}
                 </Typography>
-                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                <Typography variant="body2" sx={{ fontWeight: 700 }}>
                   {v}
                 </Typography>
               </Box>
@@ -434,7 +434,7 @@ export const EffectLabPage = () => {
                       />
                     </TableCell>
                     <TableCell>
-                      <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 700 }}>
                         {c.label}
                       </Typography>
                       <Typography variant="caption" color="text.secondary">
