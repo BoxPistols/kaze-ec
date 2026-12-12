@@ -66,7 +66,7 @@ export const FormField = ({
 
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <label htmlFor={id} className="text-xs font-semibold text-content-muted">
+      <label htmlFor={id} className="text-xs font-bold text-content-muted">
         {label}
         {required && (
           <span className="ml-1 text-error" aria-hidden>

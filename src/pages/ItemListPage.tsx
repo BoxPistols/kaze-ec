@@ -152,7 +152,7 @@ const ListingCard = ({
               <Chip label="暗号資産可" size="small" color="success" />
             )}
           </Box>
-          <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.35 }}>
+          <Typography variant="subtitle1" sx={{ fontWeight: 700, lineHeight: 1.35 }}>
             {listing.title}
           </Typography>
           <Box sx={{ display: 'flex', gap: 0.5, mt: 1, flexWrap: 'wrap' }}>
@@ -190,7 +190,7 @@ export const ItemListPage = () => {
       <Typography
         variant="h5"
         component="h1"
-        sx={{ mb: { xs: 2, md: 3 }, fontWeight: 800, letterSpacing: '-0.01em' }}
+        sx={{ mb: { xs: 2, md: 3 }, fontWeight: 700, letterSpacing: '-0.01em' }}
       >
         出品一覧
       </Typography>

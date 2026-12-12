@@ -71,11 +71,11 @@ export const ItemDetailPage = () => {
               <Chip label="残りわずか" size="small" color="warning" />
             )}
           </Box>
-          <Typography variant="h5" component="h1" sx={{ fontWeight: 800, letterSpacing: '-0.01em' }}>
+          <Typography variant="h5" component="h1" sx={{ fontWeight: 700, letterSpacing: '-0.01em' }}>
             {listing.title}
           </Typography>
           <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1, mt: 1, mb: 2 }}>
-            <Typography variant="h4" sx={{ fontWeight: 800, letterSpacing: '-0.01em' }}>
+            <Typography variant="h4" sx={{ fontWeight: 700, letterSpacing: '-0.01em' }}>
               ¥{listing.price.toLocaleString()}
             </Typography>
             <Typography variant="caption" sx={{ color: 'text.secondary' }}>
@@ -98,7 +98,7 @@ export const ItemDetailPage = () => {
             <UserAvatar name={listing.sellerName} size="medium" />
             <Box sx={{ minWidth: 0 }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                <Typography variant="body2" noWrap sx={{ fontWeight: 600 }}>
+                <Typography variant="body2" noWrap sx={{ fontWeight: 700 }}>
                   {listing.sellerName}
                 </Typography>
                 {seller?.isVerified && (

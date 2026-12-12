@@ -84,7 +84,7 @@ const Header = () => {
             sx={{
               color: 'inherit',
               textDecoration: 'none',
-              fontWeight: 800,
+              fontWeight: 700,
               letterSpacing: '-0.02em',
               // 狭い幅でハイフンの位置で 2 行に割れるのを防ぐ
               whiteSpace: 'nowrap',
